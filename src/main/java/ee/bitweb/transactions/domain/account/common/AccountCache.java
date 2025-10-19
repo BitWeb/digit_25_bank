@@ -20,6 +20,7 @@ public class AccountCache {
 
     // Personcode, List of accounts
     HashMap<String, List<Account>> registry = new HashMap<>();
+    String[] keys;
 
     public void load() {
         List<Account> accounts = accountRepository.findAll();
@@ -30,6 +31,8 @@ public class AccountCache {
 
             registry.get(account.getOwner()).add(account);
         }
+        
+        keys = registry.keySet().toArray(new String[0]);
     }
 
     public Account getRandomForPerson(String personCode) {
@@ -42,7 +45,6 @@ public class AccountCache {
     }
 
     public Account getRandom() {
-        String[] keys = registry.keySet().toArray(new String[0]);
         String randomKey = keys[random.nextInt(keys.length)];
 
         return getRandomForPerson(randomKey);
